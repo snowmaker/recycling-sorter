@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143730">
+<link rel="icon" href="data:,">
+<title>Presort · Line 3</title>
+<link rel="stylesheet" href="./hud.css">
+<link rel="stylesheet" href="./title.css">
+<link rel="stylesheet" href="./paper.css">
+<link rel="stylesheet" href="./records.css">
+<link rel="stylesheet" href="./book.css">
+<link rel="stylesheet" href="./arrival.css">
+<link rel="stylesheet" href="./pick-zone.css">
+<link rel="stylesheet" href="./key-lesson.css">
+<link rel="stylesheet" href="./board.css">
+<link rel="stylesheet" href="./career.css">
+<link rel="stylesheet" href="./inspection.css">
+<link rel="stylesheet" href="./phone.css">
+<link rel="stylesheet" href="./phone-panels.css">
+</head>
+<body class="title arriving"><main id="game">
+<div id="view"></div><div id="flash"></div><div id="floaters"></div>
+<div id="loupe" class="hud" role="img" aria-label="Close-up of the glowing item" hidden>
+  <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+    <circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/><path d="M8 11q0-2.8 3-3" stroke-width="1.6"/>
+  </svg>
+</div>
+<div id="hudL" class="hud instrument"></div>
+<div id="route" class="hud instrument"></div>
+<button type="button" class="instrument hud round" id="pauseBtn" aria-label="Pause shift" title="Pause shift"></button>
+<div id="slowLine" class="hud" role="status" hidden><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 5 5-5 5M3 3l5 5-5 5m19-10v10"/></svg>Line slowing</div>
+<button id="keyTip" type="button" class="instrument hud" hidden aria-label="Faster: press 1–5. Dismiss tip">Faster: press 1–5 <span aria-hidden="true">×</span></button>
+<div id="log" hidden></div>
+<div id="toast" role="status" class="hud"></div>
+<div id="findCard" role="status" class="hud"></div>
+<section id="spotCard" class="hud" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <strong>Spot the difference</strong>
+  <div class="pairViews"></div>
+</section>
+<section id="keyLesson" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <div class="shade"></div>
+  <div id="keyMessage">
+    <div aria-hidden="true" class="steps"><i></i><i></i><i></i></div>
+    <p></p>
+  </div>
+</section>
+<div id="arrival" aria-hidden="true"></div>
+<div id="reconnect" role="status" hidden><strong>Holding your place</strong><p>Restoring the line…</p></div>
+<section id="start" class="overlay" aria-label="Presort">
+  <div id="loadBar" role="progressbar" aria-label="Preparing the line" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6"><i></i></div>
+  <div class="controls">
+  <button type="button" id="audioBtn" class="instrument round" aria-label="Sound"></button>
+  <button type="button" id="coverBoardBtn" class="instrument openBoard"></button>
+  <button type="button" id="coverBookBtn" class="instrument openBook" aria-label="Finds Book"></button>
+  </div>
+  <button type="button" id="goBtn" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4Q5 1 8 2.7L21 10Q24 12 21 14L8 21.3Q5 23 5 20Z"/></svg>Start shift</button>
+</section>
+<section id="pause" role="dialog" aria-modal="true" aria-labelledby="paused" class="overlay hide">
+  <div class="paper">
+    <div class="ticket" id="pausePlace"></div>
+    <h2 id="paused">Shift paused</h2>
+    <div id="pauseStats"></div>
+    <div id="loupeSetting" role="group" aria-label="Inspection close-up">
+      <b>Close-up</b>
+      <button type="button" data-loupe="auto">Auto</button>
+      <button type="button" data-loupe="always">Always</button>
+      <button type="button" data-loupe="off">Off</button>
+    </div>
+    <div class="pauseTools"><button type="button" class="secondary openBoard"></button><button type="button" id="pauseBookBtn" class="secondary openBook"></button><button type="button" id="pauseAudio" class="secondary"></button></div>
+    <button type="button" class="primary" id="resumeBtn"></button>
+    <button type="button" id="resetProgress">Reset progress</button>
+  </div>
+</section>
+<section id="result" class="overlay hide" aria-labelledby="resTitle" role="dialog" aria-modal="true">
+  <div class="paper report">
+    <div id="serial"></div>
+    <header>
+      <div id="resStars"></div>
+      <h2 id="resTitle"></h2>
+      <p id="resSub"></p>
+    </header>
+    <canvas id="postcard" role="img" aria-label="Endless result card"></canvas>
+    <dl id="resHero"></dl>
+    <dl id="resStats"></dl>
+    <div class="recap">
+      <h3><span id="missLabel"></span><small id="resCount"></small></h3>
+      <div id="resFinds"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="secondary openBoard"></button>
+      <button type="button" class="secondary openBook" id="bookBtn"></button>
+      <button type="button" class="secondary" id="saveCard">Save card</button>
+      <button type="button" id="againBtn" class="primary"></button>
+    </div>
+  </div>
+</section>
+<section id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" class="overlay hide">
+  <div class="album paper">
+    <div class="shelf">
+      <header><h2 id="bookTitle"><button type="button" id="tabFinds">Finds Book</button><button type="button" id="tabFacts">Facts</button></h2><p id="count"></p></header>
+      <div id="index"></div>
+      <div id="factTools" hidden>
+        <button type="button" id="showDifferences"></button>
+        <div id="pairPages" hidden>
+          <button type="button" id="prevPairs" aria-label="Previous comparisons"></button>
+          <span id="pairPage"></span>
+          <button type="button" id="nextPairs" aria-label="Next comparisons"></button>
+        </div>
+      </div>
+    </div>
+    <div class="binding" aria-hidden="true"></div>
+    <article id="folio" aria-live="polite"></article>
+    <button type="button" id="closeBook" aria-label="Close book" class="instrument round"></button>
+  </div>
+</section>
+<section id="shifts" role="dialog" aria-modal="true" aria-labelledby="boardTitle" class="overlay hide">
+  <div class="roster paper">
+    <header>
+      <div><h2 id="boardTitle">Shift board</h2><span id="rank"></span></div>
+      <span id="starTotal"></span>
+    </header>
+    <div id="shiftGrid"></div>
+    <p id="rosterNote"></p>
+    <button type="button" class="instrument round" aria-label="Close shift board" id="closeBoard"></button>
+  </div>
+</section>
+<section id="resetConfirm" role="dialog" aria-modal="true" aria-labelledby="clearTitle" class="overlay hide">
+  <div class="paper">
+    <h2 id="clearTitle">Start over?</h2>
+    <p>This clears your stars, rank, best score, finds and facts on this device. You’ll start on Monday with Lupe.</p>
+    <button type="button" class="primary" id="cancelReset">Keep playing</button>
+    <button type="button" class="secondary" id="confirmReset">Reset progress</button>
+  </div>
+</section>
+</main>
+<script type="module" src="./arrival.js"></script>
+<script type="module" src="./game.js"></script>
+</body></html>
